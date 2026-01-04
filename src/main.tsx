@@ -1,27 +1,31 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import Books from './Pages/Books.jsx'
-import Home from './Pages/Home.jsx'
-import Bookdetails from './Components/Bookdetails.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import App from "./App";
+import Home from "./Pages/Home";
+import Books from "./Pages/Books";
+import ItemPage from "./Pages/ItemPage";
+import Checkout from "./Components/Checkout";
+import { CartProvider } from "./Context/CartContext";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <App />,  // Layout
+    element: <App />,
     errorElement: <div>404 Not Found</div>,
     children: [
-      { index: true, element: <Books /> },  
-      {path: "books/:bookId", element: <Bookdetails/>},
-      { path: "home", element: <Home /> },
+      { index: true, element: <Home /> },
+      { path: "books", element: <Books /> },
+      { path: "books/:bookId", element: <ItemPage /> },
+      { path: "checkout", element: <Checkout /> }, // ✅ Fixad route
     ],
   },
-])
+]);
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <CartProvider>
+      <RouterProvider router={router} />
+    </CartProvider>
   </StrictMode>
-)
+);

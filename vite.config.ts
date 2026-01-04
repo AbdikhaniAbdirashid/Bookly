@@ -10,4 +10,7 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    historyApiFallback: true, // ✅ Låt alla rutter gå till index.html
+  },
 })

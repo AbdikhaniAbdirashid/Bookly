@@ -6,13 +6,15 @@ function App() {
     <>
       <header style={{ padding: '1rem', background: '#eee' }}>
         <nav>
-          <Link to="/" style={{ marginRight: '1rem' }}>Books</Link>
-          <Link to="/home">Home</Link>
+          <Link to="/" style={{ marginRight: '1rem' }} >Hem</Link>
+          <Link to="/books" style={{ marginRight: '1rem' }}>Böcker</Link>
+
+          <Link to="/checkout" >kassa</Link>
         </nav>
       </header>
 
       <main style={{ padding: '1rem' }}>
-        <Outlet />  {/* Child routes render here */}
+        <Outlet />  
       </main>
 
       <footer style={{ padding: '1rem', background: '#eee' }}>

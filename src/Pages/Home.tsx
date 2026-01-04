@@ -1,10 +1,14 @@
+
 function Home() {
     return (
-      <div>
-        <h1>Home Page</h1>
-        <p>This is another page.</p>
-      </div>
+      <>
+      <h1>Bookly</h1>
+            <p>Welcome to our simple bookshop</p>
+            </>
+
+    
     )
+ 
   }
   
   export default Home
